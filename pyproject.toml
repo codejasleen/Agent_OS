@@ -1,0 +1,107 @@
+[project]
+name = "agentos"
+version = "0.1.0"
+description = "AgentOS - Multi-Tool Autonomous Task Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+dependencies = [
+    # --- Web / API ---
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "sse-starlette>=2.1.3",
+    "httpx>=0.27.0",
+
+    # --- Config / validation ---
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "python-dotenv>=1.0.1",
+
+    # --- Agent orchestration ---
+    "langgraph>=0.2.60",
+    "langgraph-checkpoint-postgres>=2.0.9",
+
+    # --- Persistence ---
+    "sqlalchemy[asyncio]>=2.0.35",
+    "asyncpg>=0.30.0",
+    "psycopg[binary,pool]>=3.2.3",
+    "pgvector>=0.3.6",
+    "alembic>=1.14.0",
+
+    # --- LLM providers (pluggable; all optional at runtime) ---
+    "anthropic>=0.40.0",
+    "openai>=1.55.0",
+    "google-genai>=0.3.0",
+
+    # --- Browser automation ---
+    "playwright>=1.48.0",
+
+    # --- Document parsing / RAG ---
+    "pypdf>=5.1.0",
+    "python-docx>=1.1.2",
+    "beautifulsoup4>=4.12.3",
+    "lxml>=5.3.0",
+    "markdownify>=0.13.1",
+    "tiktoken>=0.8.0",
+
+    # --- Data / computation ---
+    "pandas>=2.2.3",
+    "numpy>=1.26.4",
+
+    # --- Observability ---
+    "structlog>=24.4.0",
+    "tenacity>=9.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.7.0",
+    "mypy>=1.13.0",
+    "anyio>=4.6.0",
+]
+
+[project.scripts]
+agentos-eval = "app.evaluation.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    # FastAPI's Depends() in defaults is the documented pattern.
+    "B008",
+    # Line length is handled by the formatter, not the linter.
+    "E501",
+    # `class X(str, Enum)` is deliberate: it keeps values JSON-serialisable and
+    # comparable to plain strings across Pydantic models, SQLAlchemy string
+    # columns and the HTTP API. StrEnum would work on 3.11+ but the migration
+    # buys nothing and risks subtle comparison changes.
+    "UP042",
+    # `try/except/pass` in best-effort cleanup paths reads more clearly with an
+    # explanatory comment than contextlib.suppress does.
+    "SIM105",
+]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false

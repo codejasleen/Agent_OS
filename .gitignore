@@ -1,0 +1,40 @@
+# Environment
+.env
+.env.local
+*.env.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Agent runtime data (workspaces, uploads, browser profiles)
+data/
+!data/.gitkeep
+
+# Evaluation output
+evaluation/reports/*
+!evaluation/reports/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+# Claude Code local settings
+.claude/settings.local.json
