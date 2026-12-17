@@ -78,13 +78,13 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-Run the included evaluation suite with scripted tools and model responses:
+Run the included evaluation suite with scripted tool responses:
 
 ```sh
 agentos-eval --mode offline --suite evaluation/suites/core.json
 ```
 
-Offline evaluation runs without a database or model API key and writes Markdown, HTML, and JSON reports under `evaluation/reports/`.
+Offline evaluation replaces live tools with fixtures and runs without a database. It still uses the configured model provider, so keep your model credentials configured. Reports are written as Markdown, HTML, and JSON under `evaluation/reports/`.
 
 ## Repository layout
 
